@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.shop.tests.LoginTest" tests="3" failures="1" errors="0" skipped="0" time="41.2" timestamp="2026-10-22T09:15:00">
+  <testcase name="validUserCanSignIn" classname="com.example.shop.tests.LoginTest" time="12.4"/>
+  <testcase name="wrongPasswordShowsError" classname="com.example.shop.tests.LoginTest" time="11.9">
+    <failure message="expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;true&gt; but was: &lt;false&gt;
+	at com.example.shop.tests.LoginTest.wrongPasswordShowsError(LoginTest.java:31)</failure>
+  </testcase>
+  <testcase name="blankOrMalformedInputIsRejected" classname="com.example.shop.tests.LoginTest" time="16.9"/>
+</testsuite>

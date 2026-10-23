@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/sign_in">
+
+    <fragment android:id="@+id/sign_in" android:name="com.example.shop.ui.SignInFragment">
+        <action android:id="@+id/action_sign_in_to_home" app:destination="@id/home" />
+    </fragment>
+
+    <fragment android:id="@+id/home" android:name="com.example.shop.ui.HomeFragment">
+        <action android:id="@+id/action_home_to_search" app:destination="@id/search" />
+        <action android:id="@+id/action_home_to_product_detail" app:destination="@id/product_detail" />
+        <action android:id="@+id/action_home_to_cart" app:destination="@id/cart" />
+    </fragment>
+
+    <fragment android:id="@+id/search" android:name="com.example.shop.ui.SearchFragment">
+        <action android:id="@+id/action_search_to_product_detail" app:destination="@id/product_detail" />
+    </fragment>
+
+    <fragment android:id="@+id/product_detail" android:name="com.example.shop.ui.ProductDetailFragment">
+        <action android:id="@+id/action_product_detail_to_cart" app:destination="@id/cart" />
+    </fragment>
+
+    <fragment android:id="@+id/cart" android:name="com.example.shop.ui.CartFragment">
+        <action android:id="@+id/action_cart_to_payment" app:destination="@id/payment" />
+    </fragment>
+
+    <fragment android:id="@+id/payment" android:name="com.example.shop.ui.PaymentFragment">
+        <action android:id="@+id/action_payment_to_orders" app:destination="@id/orders" />
+    </fragment>
+
+    <fragment android:id="@+id/orders" android:name="com.example.shop.ui.OrdersFragment" />
+</navigation>

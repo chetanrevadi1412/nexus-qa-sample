@@ -1,0 +1,37 @@
+[
+  {
+    "uri": "features/checkout.feature",
+    "id": "checkout",
+    "name": "Checkout",
+    "keyword": "Feature",
+    "tags": [{ "name": "@checkout" }],
+    "elements": [
+      {
+        "id": "checkout;adding-a-product-shows-it-in-the-cart",
+        "name": "Adding a product shows it in the cart",
+        "keyword": "Scenario",
+        "type": "scenario",
+        "tags": [{ "name": "@checkout" }, { "name": "@smoke" }],
+        "steps": [
+          { "keyword": "Given ", "name": "I am signed in as \"demo@example.com\"", "result": { "status": "passed", "duration": 4100000000 } },
+          { "keyword": "When ", "name": "I add the first product to my cart", "result": { "status": "passed", "duration": 2300000000 } },
+          { "keyword": "Then ", "name": "my cart shows 1 item(s)", "result": { "status": "passed", "duration": 900000000 } }
+        ]
+      },
+      {
+        "id": "checkout;paying-with-a-saved-card",
+        "name": "Paying with a saved card",
+        "keyword": "Scenario",
+        "type": "scenario",
+        "tags": [{ "name": "@checkout" }, { "name": "@regression" }],
+        "steps": [
+          { "keyword": "Given ", "name": "I am signed in as \"demo@example.com\"", "result": { "status": "passed", "duration": 4000000000 } },
+          { "keyword": "When ", "name": "I add the first product to my cart", "result": { "status": "passed", "duration": 2200000000 } },
+          { "keyword": "And ", "name": "I check out", "result": { "status": "passed", "duration": 1800000000 } },
+          { "keyword": "And ", "name": "I pay with a saved card", "result": { "status": "undefined" } },
+          { "keyword": "Then ", "name": "my cart shows 0 item(s)", "result": { "status": "skipped" } }
+        ]
+      }
+    ]
+  }
+]

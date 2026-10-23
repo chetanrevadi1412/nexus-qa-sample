@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.shop.tests.CartTest" tests="2" failures="0" errors="1" skipped="0" time="24.0" timestamp="2026-10-22T09:16:00">
+  <testcase name="addingAProductUpdatesTheBadge" classname="com.example.shop.tests.CartTest" time="10.2"/>
+  <testcase name="addedProductAppearsAsARow" classname="com.example.shop.tests.CartTest" time="13.8">
+    <error message="no such element: An element could not be located on the page using the given search parameters" type="org.openqa.selenium.NoSuchElementException">org.openqa.selenium.NoSuchElementException: no such element
+	at com.example.shop.pages.CartScreen.hasRow(CartScreen.java:27)</error>
+  </testcase>
+</testsuite>

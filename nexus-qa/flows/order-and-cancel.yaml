@@ -1,0 +1,17 @@
+# Nexus QA flow: change it in a pull request, and Nexus QA proposes the change for approval.
+# Credentials are never written here: a sign-in is named, and its secret stays in Nexus QA.
+kind: flow
+id: a63d2e6e-9a00-4d5c-85b1-fbf847549bc8
+name: Order and cancel
+description: null
+writtenFromVersion: 1
+inputs: []
+steps:
+- flow: 4267f43f-b644-467b-9fea-c7971e3d3aa9
+  call: the flow Order by search
+  version: null
+  given: {}
+- api: ff8b8656-c7ba-44b3-9ff0-c2b535e1c613
+  call: "POST /api/orders/{orderId}/cancel"
+  given:
+    orderId: "{{order_id}}"

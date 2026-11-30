@@ -1,0 +1,25 @@
+# Nexus QA check: change it in a pull request, and Nexus QA proposes the change for approval.
+# Credentials are never written here: a sign-in is named, and its secret stays in Nexus QA.
+kind: check
+id: 942e5269-d599-4932-9efa-d58b6ae3270f
+name: Categories
+method: GET
+path: /api/categories
+baseUrl: null
+protocol: REST
+signIn:
+  mode: INHERIT
+  kept: null
+headers: []
+body: null
+expect:
+  status: 2xx
+  type: null
+  shapeExact: false
+fields: []
+keeps: []
+slowMs: 1000
+downMs: 5000
+changesData: false
+onProduction: false
+health: false

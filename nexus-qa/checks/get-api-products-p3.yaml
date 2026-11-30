@@ -1,0 +1,28 @@
+# Nexus QA check: change it in a pull request, and Nexus QA proposes the change for approval.
+# Credentials are never written here: a sign-in is named, and its secret stays in Nexus QA.
+kind: check
+id: 7c6c8b8e-c432-4099-8ead-f1b2cc5df532
+name: Smart Watch
+method: GET
+path: /api/products/p3
+baseUrl: null
+protocol: REST
+signIn:
+  mode: INHERIT
+  kept: null
+headers: []
+body: null
+expect:
+  status: 2xx
+  type: null
+  shapeExact: false
+fields:
+- path: $.name
+  op: equals
+  value: Smart Watch
+keeps: []
+slowMs: 1000
+downMs: 5000
+changesData: false
+onProduction: false
+health: false

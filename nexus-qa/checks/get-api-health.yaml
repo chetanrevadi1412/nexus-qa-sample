@@ -1,0 +1,25 @@
+# Nexus QA check: change it in a pull request, and Nexus QA proposes the change for approval.
+# Credentials are never written here: a sign-in is named, and its secret stays in Nexus QA.
+kind: check
+id: 8dc4dfb0-03b8-4c43-8f7e-836013b6a253
+name: Health
+method: GET
+path: /api/health
+baseUrl: null
+protocol: REST
+signIn:
+  mode: INHERIT
+  kept: null
+headers: []
+body: null
+expect:
+  status: 2xx
+  type: null
+  shapeExact: false
+fields: []
+keeps: []
+slowMs: 300
+downMs: 2000
+changesData: false
+onProduction: false
+health: true

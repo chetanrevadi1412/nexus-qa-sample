@@ -1,0 +1,28 @@
+# Nexus QA check: change it in a pull request, and Nexus QA proposes the change for approval.
+# Credentials are never written here: a sign-in is named, and its secret stays in Nexus QA.
+kind: check
+id: beebd0c3-51b4-439b-bc14-99976654623b
+name: Read an order
+method: GET
+path: "/api/orders/{orderId}"
+baseUrl: null
+protocol: REST
+signIn:
+  mode: INHERIT
+  kept: null
+headers: []
+body: null
+expect:
+  status: 2xx
+  type: null
+  shapeExact: false
+fields:
+- path: $.status
+  op: equals
+  value: placed
+keeps: []
+slowMs: 1000
+downMs: 5000
+changesData: false
+onProduction: false
+health: false

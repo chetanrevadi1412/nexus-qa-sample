@@ -1,0 +1,31 @@
+# Nexus QA check: change it in a pull request, and Nexus QA proposes the change for approval.
+# Credentials are never written here: a sign-in is named, and its secret stays in Nexus QA.
+kind: check
+id: ec1473f0-d78f-41b7-a52d-f0471e58cfef
+name: Place an order
+method: POST
+path: /api/orders
+baseUrl: null
+protocol: REST
+signIn:
+  mode: INHERIT
+  kept: null
+headers: []
+body: "{\"items\":[{\"productId\":\"{{product_id}}\",\"quantity\":{{quantity}}}],\"\
+  payment\":{\"method\":\"cod\"}}"
+expect:
+  status: 201
+  type: null
+  shapeExact: false
+fields:
+- path: $.status
+  op: equals
+  value: placed
+keeps:
+- name: order_id
+  path: $.id
+slowMs: 1000
+downMs: 5000
+changesData: true
+onProduction: false
+health: false

@@ -1,0 +1,26 @@
+# Nexus QA flow: change it in a pull request, and Nexus QA proposes the change for approval.
+# Credentials are never written here: a sign-in is named, and its secret stays in Nexus QA.
+kind: flow
+id: 8e7864fe-d2db-4093-99fb-6b4da3c865d6
+name: Close the day
+description: null
+writtenFromVersion: 1
+inputs:
+- name: day
+  example: 2026-11-30
+steps:
+- api: 6d7a5bb2-d104-4280-8cb7-24a14ab38267
+  call: "GET /api/reports/sales?category=electronics&day={{day}}"
+  given: {}
+- api: 26a947f1-04f6-47cc-b658-4adcf75382df
+  call: "GET /api/reports/sales?category=fashion&day={{day}}"
+  given: {}
+- api: 15dc00fb-888a-47cf-a9e4-0668d29ef150
+  call: "GET /api/reports/sales?category=home&day={{day}}"
+  given: {}
+- api: c75e4c22-85dc-4b39-bbb6-07d6df324a23
+  call: "GET /api/reports/sales?category=fitness&day={{day}}"
+  given: {}
+- api: e99c00cc-09b2-45e1-b51b-c60aa1598496
+  call: "GET /api/reports/sales?category=books&day={{day}}"
+  given: {}

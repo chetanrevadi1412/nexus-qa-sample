@@ -1,0 +1,23 @@
+# Nexus QA flow: change it in a pull request, and Nexus QA proposes the change for approval.
+# Credentials are never written here: a sign-in is named, and its secret stays in Nexus QA.
+kind: flow
+id: 4267f43f-b644-467b-9fea-c7971e3d3aa9
+name: Order by search
+description: "A buyer finds a product by name, orders it, and reads the order back."
+writtenFromVersion: 4
+inputs:
+- name: search
+  example: Wireless Headphones
+- name: quantity
+  example: 1
+steps:
+- api: 9227a242-22df-42ff-909a-67918875877e
+  call: "GET /api/products?q={{search}}"
+  given: {}
+- api: ec1473f0-d78f-41b7-a52d-f0471e58cfef
+  call: POST /api/orders
+  given: {}
+- api: beebd0c3-51b4-439b-bc14-99976654623b
+  call: "GET /api/orders/{orderId}"
+  given:
+    orderId: "{{order_id}}"
